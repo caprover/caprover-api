@@ -413,6 +413,7 @@ export default class ApiManager {
         let appDeployTokenConfig = appDefinition.appDeployTokenConfig
         let tags = appDefinition.tags
         let redirectDomain = appDefinition.redirectDomain
+        let redirectDomainStatusCode = appDefinition.redirectDomainStatusCode
         let projectId = appDefinition.projectId
         const http = this.http
 
@@ -440,6 +441,7 @@ export default class ApiManager {
                     appDeployTokenConfig: appDeployTokenConfig,
                     tags: tags,
                     redirectDomain: redirectDomain,
+                    redirectDomainStatusCode: redirectDomainStatusCode,
                     projectId: projectId,
                 })
             )

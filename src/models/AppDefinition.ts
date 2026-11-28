@@ -76,6 +76,7 @@ export interface IAppDefinitionBase {
     serviceUpdateOverride?: string
     customNginxConfig?: string
     redirectDomain?: string
+    redirectDomainStatusCode?: number
     networks: string[]
     customDomain: IAppCustomDomain[]
     tags?: IAppTag[]
@@ -118,6 +119,7 @@ export type IAppDefinitionPatch = Partial<
         | 'ports'
         | 'customNginxConfig'
         | 'redirectDomain'
+        | 'redirectDomainStatusCode'
         | 'preDeployFunction'
         | 'serviceUpdateOverride'
         | 'websocketSupport'
