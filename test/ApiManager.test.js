@@ -50,6 +50,20 @@ test('patchAppDefinition uses the partial update endpoint', async () => {
     ])
 })
 
+test('updateConfigAndSave sends the redirect status code', async () => {
+    const { api, requests } = createApiWithRequestRecorder()
+
+    await api.updateConfigAndSave('test-app', {
+        redirectDomain: 'www.example.com',
+        redirectDomainStatusCode: 301,
+    })
+
+    assert.equal(requests[0].method, 'POST')
+    assert.equal(requests[0].endpoint, '/user/apps/appDefinitions/update')
+    assert.equal(requests[0].data.redirectDomain, 'www.example.com')
+    assert.equal(requests[0].data.redirectDomainStatusCode, 301)
+})
+
 test('fetchAppLogs exposes the backend encoding argument', async () => {
     const { api, requests } = createApiWithRequestRecorder()
 
